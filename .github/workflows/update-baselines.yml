@@ -1,0 +1,39 @@
+name: Update visual baselines
+
+# Run this by hand after an intended design or content change. It retakes the screenshots
+# on the same system the tests use, commits them, and starts a new test-and-deploy run.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: write
+
+jobs:
+  update:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - run: npm run build
+      - run: npm run baselines
+      - name: Commit new baselines and redeploy
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add tests/baselines/linux
+          if git diff --cached --quiet; then
+            echo "The screenshots have not changed."
+          else
+            git commit -m "Update visual baselines"
+            git push
+            gh workflow run deploy.yml --ref "$GITHUB_REF_NAME"
+          fi

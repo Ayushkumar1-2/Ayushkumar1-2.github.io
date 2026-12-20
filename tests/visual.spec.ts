@@ -11,7 +11,7 @@ for (const theme of ['light', 'dark'] as const) {
       await page.goto('/');
       await page.evaluate(() => document.fonts.ready);
       // Sticky and fixed elements would overlap the sections.
-      await page.addStyleTag({ content: '.nav { position: static !important } .top { display: none !important }' });
+      await page.addStyleTag({ content: '.nav { position: static !important } .top, .skip { display: none !important }' });
       for (const id of sections) await expect.soft(page.locator(`#${id}`)).toHaveScreenshot(`${id}-${theme}-${width}.png`);
     });
   }

@@ -27,7 +27,7 @@
     "test:ux": "playwright test ux",
     "test:visual": "playwright test visual",
     "test:live": "playwright test functional ux",
-    "baselines": "playwright test visual --update-snapshots",
+    "baselines": "playwright test visual --update-snapshots=all",
     "links": "node scripts/check-links.mjs",
     "scan": "node scripts/privacy-scan.mjs",
     "lighthouse": "node scripts/lighthouse.mjs"

@@ -1,0 +1,13 @@
+---
+interface Props { measure: { caption: string; bars: { label: string; value: number }[] } }
+const { caption, bars } = Astro.props.measure;
+---
+<figure class="measure">
+  <figcaption>{caption}</figcaption>
+  {bars.map((b) => (
+    <div class="bar">
+      <p><span>{b.label}</span><strong>{b.value}%</strong></p>
+      <div class="track" aria-hidden="true"><i style={`width:${b.value}%`}></i></div>
+    </div>
+  ))}
+</figure>

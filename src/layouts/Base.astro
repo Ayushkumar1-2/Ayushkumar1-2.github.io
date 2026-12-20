@@ -1,0 +1,92 @@
+---
+import '../styles/global.css';
+import Tick from '../components/Tick.astro';
+import profile from '../data/profile.json';
+
+interface Props { title?: string; description?: string; noindex?: boolean }
+const { title = profile.site.title, description = profile.site.description, noindex = false } = Astro.props;
+const home = Astro.url.pathname === '/';
+const canonical = new URL(Astro.url.pathname, Astro.site).href;
+const image = new URL('/og.png', Astro.site).href;
+const sections = ['About', 'Skills', 'Experience', 'Projects', 'Education', 'Contact'];
+const repo = profile.projects.find((p) => p.slug === 'this-site-is-tested')?.links?.repo;
+const person = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: profile.name,
+  jobTitle: profile.role,
+  url: Astro.site?.href,
+  sameAs: [profile.links.linkedin, profile.links.github],
+};
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={profile.name} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={image} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Ayush Kumar, QA Engineer, beside a grid of passed checks" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={image} />
+    <meta name="theme-color" content="#37c983" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="preload" href="/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin />
+    <script is:inline>
+      (() => {
+        const root = document.documentElement;
+        root.classList.add('js');
+        let saved = null;
+        try { saved = localStorage.getItem('theme'); } catch {}
+        const dark = saved ? saved === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+        root.dataset.theme = dark ? 'dark' : 'light';
+        document.querySelector('meta[name=theme-color]').content = dark ? '#0b1b2b' : '#37c983';
+      })();
+    </script>
+    <script is:inline type="application/ld+json" set:html={JSON.stringify(person)} />
+  </head>
+  <body id="top">
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="nav">
+      <div class="wrap">
+        <a class="brand" href="/">{profile.name}</a>
+        <nav id="site-nav" aria-label="Main">
+          <ul>{sections.map((s) => <li><a href={`${home ? '' : '/'}#${s.toLowerCase()}`}><span>{s}</span></a></li>)}</ul>
+        </nav>
+        <button class="icon-btn theme" type="button" aria-label="Dark theme" aria-pressed="false">
+          <svg class="moon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M20 14.5A8.5 8.5 0 019.5 4 8.5 8.5 0 1020 14.5z" /></svg>
+          <svg class="sun" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4" /><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4" /></svg>
+        </button>
+        <a class="btn" href={profile.links.resume} download>Resume</a>
+        <button class="icon-btn menu" type="button" aria-label="Menu" aria-expanded="false" aria-controls="site-nav">
+          <svg class="bars" viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 8h18M3 16h18" /></svg>
+          <svg class="x" viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 5l14 14M19 5L5 19" /></svg>
+        </button>
+      </div>
+    </header>
+    <main id="main" tabindex="-1"><slot /></main>
+    <footer>
+      <div class="wrap">
+        <span>&copy; {new Date().getFullYear()} {profile.name}</span>
+        <a class="link" href={repo} target="_blank" rel="noopener noreferrer">Source code and tests</a>
+      </div>
+    </footer>
+    <a class="icon-btn top" href="#top" aria-label="Back to top"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M6 11l6-6 6 6" /></svg></a>
+    <div class="toast" role="status"><Tick /><span></span></div>
+    <script>
+      import '../scripts/site.ts';
+    </script>
+  </body>
+</html>

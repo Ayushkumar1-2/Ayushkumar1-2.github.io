@@ -1,0 +1,11 @@
+_private/
+node_modules/
+dist/
+.astro/
+test-results/
+playwright-report/
+.lighthouseci/
+.env*
+*.log
+tests/baselines/*
+!tests/baselines/linux/

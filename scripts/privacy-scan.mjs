@@ -47,6 +47,7 @@ for (const file of files) {
   if (file.endsWith('.pdf')) {
     const text = attempt(() => run('pdftotext', [file, '-']));
     if (text) { scan(file, text); pdfs++; }
+    else findings.push(`could not read ${file} (is pdftotext installed?)`);
     continue;
   }
   scan(file, readFileSync(file, 'utf8'));
@@ -55,7 +56,8 @@ for (const file of files) {
 const leaked = tracked.filter((f) => /^_private\/|\.env/.test(f));
 leaked.forEach((f) => findings.push(`private file is tracked: ${f}`));
 const history = attempt(() => run('git', ['log', '--all', '-p', '--no-color', '--format=commit %H%n%an <%ae>%n%cn <%ce>%n%B', '--', '.', ':!package-lock.json']));
-if (history) scan('git history', history);
+// Drop the +/- diff marker, or it becomes part of the address or number that follows it.
+if (history) scan('git history', history.replace(/^[+-]/gm, ''));
 const old = attempt(() => run('git', ['log', '--all', '--name-only', '--format=', '--', '_private'])) ?? '';
 if (old.trim()) findings.push('_private/ appears in git history');
 

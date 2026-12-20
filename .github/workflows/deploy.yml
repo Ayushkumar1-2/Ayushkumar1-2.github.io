@@ -29,6 +29,7 @@ jobs:
       - run: npx playwright install --with-deps chromium
       - run: npm run check
       - run: npm run build
+      - run: sudo apt-get update && sudo apt-get install -y poppler-utils # pdftotext, so the scan can read the resume
       - run: npm run scan
       - run: npm run links
       - run: npm test
@@ -56,6 +57,8 @@ jobs:
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
+    outputs:
+      page_url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - id: deployment
         uses: actions/deploy-pages@v5
@@ -74,4 +77,4 @@ jobs:
       - run: npx playwright install --with-deps chromium
       - run: npm run test:live
         env:
-          BASE_URL: ${{ needs.deploy.outputs.page_url || 'https://ayushkumar1-2.github.io' }}
+          BASE_URL: ${{ needs.deploy.outputs.page_url }}

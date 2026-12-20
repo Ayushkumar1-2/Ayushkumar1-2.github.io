@@ -1,0 +1,335 @@
+{
+  "name": "Ayush Kumar",
+  "role": "QA Engineer",
+  "headline": "I test SaaS releases, mobile apps and AI features before your users do.",
+  "location": "Delhi NCR, India",
+  "targetRoles": [
+    "QA / Software Test Engineer",
+    "System Validation",
+    "AI / LLM Evaluation"
+  ],
+  "summary": [
+    "I'm a QA engineer with 2+ years on a B2B SaaS platform, covering its web application and its Android and iOS apps. I certify weekly patches and monthly releases, from the first staging build to the checks after deployment.",
+    "I also work on both sides of AI and testing. I test LLM features for accuracy and source grounding, and I build LLM agents that take on repetitive QA work, with a person reviewing what they find. My M.Tech research is on predicting flaky tests."
+  ],
+  "links": {
+    "email": "ayushrajput123ak@gmail.com",
+    "linkedin": "https://www.linkedin.com/in/ayush-kumar-qa",
+    "github": "https://github.com/Ayushkumar1-2",
+    "resume": "/Ayush-Kumar-Resume.pdf"
+  },
+  "stats": [
+    {
+      "value": "2+ years",
+      "label": "testing B2B SaaS"
+    },
+    {
+      "value": "3 platforms",
+      "label": "web, Android and iOS"
+    },
+    {
+      "value": "~50%",
+      "label": "less time per sanity round"
+    },
+    {
+      "value": "50+",
+      "label": "automated cases running in CI"
+    }
+  ],
+  "skills": [
+    {
+      "group": "Manual and functional",
+      "items": [
+        "Test planning",
+        "Test case design",
+        "Regression",
+        "Smoke and sanity",
+        "Integration and end-to-end",
+        "Exploratory",
+        "UAT",
+        "Cross-browser",
+        "Role-based access",
+        "Security checks (XSS, SQL injection, access control)",
+        "Root cause analysis"
+      ],
+      "icon": "checklist"
+    },
+    {
+      "group": "API",
+      "items": [
+        "Postman",
+        "SoapUI",
+        "REST",
+        "SOAP",
+        "Authentication",
+        "JSON and XML validation",
+        "Error handling"
+      ],
+      "icon": "api"
+    },
+    {
+      "group": "Mobile",
+      "items": [
+        "Android",
+        "iOS",
+        "BrowserStack",
+        "Device and OS compatibility"
+      ],
+      "icon": "mobile"
+    },
+    {
+      "group": "Automation",
+      "items": [
+        "Playwright (JavaScript)",
+        "Python and pytest",
+        "Jenkins",
+        "Test data generation",
+        "AI-assisted development"
+      ],
+      "icon": "automation"
+    },
+    {
+      "group": "Databases",
+      "items": [
+        "SQL",
+        "Backend data validation",
+        "Data integrity checks"
+      ],
+      "icon": "database"
+    },
+    {
+      "group": "Tools",
+      "items": [
+        "Jira",
+        "Confluence",
+        "Git",
+        "GitHub",
+        "ELK log analysis",
+        "Agile / Scrum"
+      ],
+      "icon": "tools"
+    },
+    {
+      "group": "AI and LLM evaluation",
+      "items": [
+        "RAG answer accuracy",
+        "Source grounding",
+        "Agent design and evaluation",
+        "Prompt and model comparison",
+        "Human-in-the-loop review",
+        "Claude Code",
+        "MCP integrations"
+      ],
+      "icon": "ai"
+    }
+  ],
+  "experience": [
+    {
+      "title": "Software Quality Analyst / Release Analyst",
+      "company": "B2B SaaS company",
+      "location": "Noida, India",
+      "start": "Sep 2024",
+      "end": "Present",
+      "bullets": [
+        "Own QA and release certification for weekly patches and monthly releases on web, Android and iOS, and catch release-blocking regressions on staging before they reach production.",
+        "Validate REST and SOAP APIs in Postman and backend data in SQL, and run 50+ automated Playwright and pytest cases through Jenkins.",
+        "Evaluate LLM and RAG features for answer accuracy and source grounding, and log each failure with steps to reproduce it.",
+        "Build LLM agents for sanity testing, bug reporting and release reports. They cut a sanity round by about 50% and save 30–40 minutes of reporting a day."
+      ]
+    }
+  ],
+  "projects": [
+    {
+      "slug": "flaky-test-predictor",
+      "title": "Flaky-Test Predictor",
+      "kind": "M.Tech research, open source",
+      "tags": [
+        "Python",
+        "Random Forest",
+        "XGBoost",
+        "SHAP",
+        "Streamlit"
+      ],
+      "outcome": "Catches 66.8% of flaky tests in projects it has never seen by flagging 24.7% of tests for a rerun.",
+      "problem": "A flaky test passes and fails on the same code, so teams lose time chasing failures that aren't bugs. Rerunning every test many times finds them, but it is slow and expensive.",
+      "approach": [
+        "Trained Random Forest and XGBoost models on a public dataset of 22,236 Java tests from 24 open-source projects, where only 3.65% are flaky.",
+        "Evaluated them two ways: cross-validation within known projects, and leaving one whole project out to see how the model copes with code it has never seen.",
+        "Chose the decision threshold on training projects only, so no information leaked from the test project.",
+        "Added plain-English reasons for each prediction, and a mode that finds flaky tests from JUnit report history without machine learning."
+      ],
+      "result": "On unseen projects, the calibrated model catches 66.8% of flaky tests while flagging 24.7% of all tests. About 1 in 10 flagged tests is truly flaky, so it helps you decide what to rerun first. It does not prove that a test is flaky, and the app says so. Two papers on this work are in preparation.",
+      "links": {
+        "repo": "https://github.com/Ayushkumar1-2/flaky-test-predictor",
+        "demo": "https://flaky-test-predictor.streamlit.app"
+      },
+      "measure": {
+        "caption": "Tested on projects the model had never seen",
+        "bars": [
+          {
+            "label": "Tests flagged for a rerun",
+            "value": 24.7
+          },
+          {
+            "label": "Flaky tests caught",
+            "value": 66.8
+          }
+        ]
+      },
+      "image": {
+        "file": "flaky-new-project.png",
+        "alt": "The app's New project mode for the open-source project Ambari. It flagged 106 of 324 tests and caught 41 of 52 flaky ones, with a chart of flaky tests found as more tests are rerun.",
+        "caption": "One held-out project in the live app. Results vary a lot between projects."
+      },
+      "demoNote": "The free host puts the app to sleep when it's idle. If that happens, select the wake-up button and wait about a minute."
+    },
+    {
+      "slug": "llm-sanity-agent",
+      "title": "LLM agent for sanity testing",
+      "kind": "Anonymized work case study",
+      "tags": [
+        "LLM agents",
+        "Browser automation",
+        "Prompt evaluation",
+        "Human review"
+      ],
+      "outcome": "Cut a full sanity round from about 1 hour to about 30 minutes.",
+      "problem": "Every build needed someone to click through the whole web application by hand. It was slow, repetitive and easy to do unevenly under release pressure.",
+      "approach": [
+        "Built a browser agent that works through menus, tabs, filters and links, and writes a report for each run.",
+        "Wrote rules that stop it from reporting a pass it has not verified, and a check that filters out false visual defects.",
+        "Kept a person in the loop to triage every finding.",
+        "Compared results between runs whenever the prompt or the model changed."
+      ],
+      "result": "A sanity round takes about half the time, and the agent has found real defects that were then confirmed by a person."
+    },
+    {
+      "slug": "ai-patch-verification",
+      "title": "AI-assisted patch verification",
+      "kind": "Anonymized work case study",
+      "tags": [
+        "LLM agents",
+        "Risk-based testing",
+        "API testing",
+        "Guardrails"
+      ],
+      "outcome": "Gives every patch ticket the same path from risk review to evidence-backed report.",
+      "problem": "Patch tickets vary a lot, and so did the depth of checking and the evidence attached to each one.",
+      "approach": [
+        "Designed an agent workflow that reads the ticket and the change, then lists what could regress.",
+        "Turned each risk into a test case, next to cases for the fix itself, edge conditions and negative paths.",
+        "Ran the cases through the UI and the API as the affected type of user.",
+        "Set guardrails: secrets are masked in the evidence, untested items are listed separately, and nothing is posted without human approval."
+      ],
+      "result": "Each ticket ends with a standard report that shows steps, expected and actual results, and proof. When the agent makes a mistake in a live run, the instructions are updated to prevent it."
+    },
+    {
+      "slug": "this-site-is-tested",
+      "title": "This site is tested",
+      "kind": "Open source",
+      "tags": [
+        "Playwright",
+        "axe-core",
+        "Lighthouse",
+        "GitHub Actions"
+      ],
+      "outcome": "Browser, accessibility and screenshot tests run on every change. If one fails, the change doesn't go live.",
+      "problem": "A QA engineer's portfolio shouldn't go live with a broken link or unreadable text, and even a small content edit can cause either.",
+      "approach": [
+        "Playwright tests cover navigation, the theme switch, the mobile menu, the copy button, the resume download and every external link, at phone and desktop sizes.",
+        "Keyboard-only and reduced-motion tests check that everyone can use the site, and axe-core checks every page in light and dark themes.",
+        "Screenshot comparisons cover every section at three widths in both themes, so an edit can't quietly break the layout.",
+        "A privacy scan looks for phone numbers and secret keys in the source and the built pages.",
+        "I built the site with Claude Code from my own brief, and approved the content and the design before each was used."
+      ],
+      "result": "GitHub Actions runs every check on each push, and publishes only if they all pass. The code and tests are public, so you can read them or run them yourself.",
+      "links": {
+        "repo": "https://github.com/Ayushkumar1-2/Ayushkumar1-2.github.io"
+      }
+    }
+  ],
+  "education": [
+    {
+      "degree": "M.Tech, Computer Science and Engineering",
+      "school": "IIMT College of Engineering (AKTU)",
+      "start": "2025",
+      "end": "2027",
+      "status": "In progress"
+    },
+    {
+      "degree": "B.Tech, Computer Science and Engineering",
+      "school": "Dronacharya Group of Institutions (AKTU)",
+      "start": "2020",
+      "end": "2024"
+    }
+  ],
+  "certifications": [
+    {
+      "name": "Learn Selenium with Java, Cucumber & Frameworks",
+      "issuer": "Udemy",
+      "date": "Jan 2025",
+      "url": "https://www.udemy.com/certificate/UC-24b7e7e3-a6c6-4528-b664-267268cc23dc/"
+    },
+    {
+      "name": "Learn Manual Software Testing + Agile with Jira Tool",
+      "issuer": "Udemy",
+      "date": "Jun 2024",
+      "url": "https://www.udemy.com/certificate/UC-565bb7a6-353d-4618-9a19-97d2443ef7c1/"
+    }
+  ],
+  "site": {
+    "title": "Ayush Kumar, QA Engineer",
+    "description": "QA engineer in Delhi NCR testing B2B SaaS, mobile apps, APIs and AI features. See projects, experience, skills and resume."
+  },
+  "coverage": [
+    {
+      "area": "Web",
+      "checks": [
+        "Functional",
+        "Regression",
+        "Cross-browser",
+        "User roles"
+      ]
+    },
+    {
+      "area": "Mobile",
+      "checks": [
+        "Android",
+        "iOS",
+        "Devices",
+        "OS versions"
+      ]
+    },
+    {
+      "area": "APIs",
+      "checks": [
+        "Auth",
+        "Status codes",
+        "Payloads",
+        "Errors"
+      ]
+    },
+    {
+      "area": "Data",
+      "checks": [
+        "SQL checks",
+        "Integrity",
+        "Test data",
+        "Logs"
+      ]
+    },
+    {
+      "area": "AI",
+      "checks": [
+        "Accuracy",
+        "Sources",
+        "Prompts",
+        "Models"
+      ]
+    }
+  ],
+  "contact": {
+    "heading": "Contact",
+    "text": "Email me about QA, system validation or AI evaluation roles."
+  }
+}
